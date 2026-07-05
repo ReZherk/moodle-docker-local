@@ -1,0 +1,30 @@
+services:
+  moodle-db:
+    image: mariadb:10.11
+    container_name: moodle-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: moodle
+      MARIADB_USER: moodleuser
+      MARIADB_PASSWORD: moodlepass
+    volumes:
+      - moodle_db_data:/var/lib/mysql
+
+  moodle:
+    build:
+      context: .
+      dockerfile: Dockerfile.moodle
+    container_name: moodle-app
+    restart: unless-stopped
+    depends_on:
+      - moodle-db
+    ports:
+      - "8080:80"
+    volumes:
+      - moodle_data:/var/moodledata
+      - ./sso-moodle:/var/www/html/auth/wpmoodlesso
+
+volumes:
+  moodle_db_data:
+  moodle_data:

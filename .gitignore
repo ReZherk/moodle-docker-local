@@ -1,0 +1,49 @@
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Variables y secretos locales
+.env
+.env.*
+!.env.example
+
+# Certificados / llaves / credenciales
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Backups y dumps de base de datos
+*.sql
+*.dump
+*.bak
+*.backup
+backups/
+
+# Datos locales si en algún momento usas bind mounts
+moodledata/
+db_data/
+mysql_data/
+mariadb_data/
+data/
+
+# Archivos comprimidos generados manualmente
+*.zip
+*.tar
+*.tar.gz
+
+# Docker override local
+docker-compose.override.yml
+
+# Mantener la carpeta sso-moodle vacía en git
+sso-moodle/*
+!sso-moodle/.gitkeep
